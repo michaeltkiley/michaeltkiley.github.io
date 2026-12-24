@@ -1,0 +1,10 @@
+{
+ "meeting": "2026-12-09",
+ "provenance": "reconstructed from the trackers' saved outputs, not frozen on the day",
+ "measures": {
+  "yield_10y": 4.92,
+  "tp10_discounted_var": 0.62,
+  "fcig_3yr": -0.33,
+  "gdp_q4q4_nowcast": 2.63
+ }
+}

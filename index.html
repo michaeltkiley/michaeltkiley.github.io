@@ -271,6 +271,42 @@
       .name { font-size: 1.7rem; }
       .headshot { width: 100px; height: 100px; }
     }
+    /* ---- home page layout: snapshot, topics, about ---- */
+    main { padding: 1.6rem 0 2.5rem; }
+    header.masthead { border-bottom: 0; padding: 2rem 0 0; }
+    .headshot { width: 96px; height: 96px; }
+    .lede { margin-top: 0.5rem; font-size: 0.9rem; color: var(--ink-secondary); max-width: 52ch; }
+    .snapshot { background: var(--surface-card); border: 1px solid var(--rule); border-radius: 8px; padding: 1.1rem 1.1rem 0.4rem; }
+    .snapshot h2, .explore h2 { font: 500 1.35rem 'Newsreader', serif; }
+    .meta { font-size: 0.75rem; color: var(--ink-muted); min-height: 1.2em; }
+    .snapshot h3 { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-text); margin: 1.1rem 0 0.2rem; }
+    .snapshot h3 span { font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 0.75rem; color: var(--ink-muted); margin-left: 0.4rem; }
+    .snapshot table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .snapshot th { font-size: 0.62rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); text-align: right; vertical-align: bottom; padding: 0.25rem 0 0.35rem 0.5rem; }
+    .snapshot td { border-top: 1px solid var(--rule); padding: 0.5rem 0 0.5rem 0.5rem; text-align: right; vertical-align: top; font: 500 0.85rem 'IBM Plex Mono', monospace; }
+    .snapshot th:first-child, .snapshot td:first-child { text-align: left; padding-left: 0; width: 40%; }
+    .snapshot td:first-child { font: 400 0.84rem 'IBM Plex Sans', sans-serif; }
+    .snapshot small { display: block; font: 400 0.68rem 'IBM Plex Sans', sans-serif; color: var(--ink-muted); }
+    .risk { border-top: 1px solid var(--rule); padding: 0.6rem 0; font-size: 0.85rem; }
+    .risk b { font-weight: 600; }
+    .risk span { display: block; font-size: 0.72rem; color: var(--ink-muted); }
+    .explore { margin-top: 1.7rem; }
+    .topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 0.6rem; }
+    .topic { background: var(--surface-card); border: 1px solid var(--rule); border-radius: 6px; padding: 0.75rem 0.85rem; }
+    .topic h3 { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 0.3rem; }
+    .topic a { display: block; font-size: 0.82rem; padding: 0.15rem 0; color: var(--accent-text); text-decoration: none; }
+    .topic a:hover { text-decoration: underline; }
+    .about { margin-top: 1.7rem; border-top: 1px solid var(--rule); padding-top: 1rem; font-size: 0.85rem; color: var(--ink-secondary); }
+    .about p { margin-bottom: 0.7rem; }
+    .about a { color: var(--accent-text); }
+    @media (max-width: 600px) {
+      .topics { grid-template-columns: 1fr; }
+      .headshot { width: 64px; height: 64px; }
+      .snapshot th:first-child, .snapshot td:first-child { width: 31%; }
+      .snapshot td, .snapshot td:first-child { font-size: 0.74rem; }
+      .snapshot th { font-size: 0.56rem; letter-spacing: 0.02em; }
+      .snapshot h3 span { display: block; margin-left: 0; }
+    }
   </style>
 </head>
 <body>
@@ -318,6 +354,7 @@
         <div class="header-text">
           <div class="name">Michael T. Kiley</div>
           <div class="title-line">Economist &mdash; Federal Reserve Board</div>
+          <p class="lede">Research-based estimates of where policy, markets and the economy stand.</p>
         </div>
         <img class="headshot" src="photo.jpg" alt="Michael T. Kiley" />
       </div>
@@ -327,75 +364,65 @@
   <main>
     <div class="container">
 
-      <div class="bio">
-        <p>I am an economist at the Federal Reserve Board. My research focuses on monetary policy, macroeconomic dynamics, financial markets, and economic forecasting.</p>
-        <p>This website brings that research to current data and conditions, with regularly updated estimates of inflation, economic activity, monetary policy expectations, interest rates, and financial conditions. The analysis draws on models developed in my research and on independent implementations of other established approaches.</p>
-        <p>My <a href="cv.html">CV</a> and publications are also available here.</p>
-      </div>
+      <section class="snapshot" aria-labelledby="snap-title">
+        <h2 id="snap-title">Since the last FOMC meeting</h2>
+        <p class="meta" id="meetings"></p>
+        <noscript><p class="meta">The snapshot needs JavaScript; the trackers below do not depend on it.</p></noscript>
 
-      <div class="section">
-        <h2 class="section-label">Data &amp; Analysis</h2>
-        <section class="tracker-group" aria-labelledby="grp-1">
-          <h3 class="group-label" id="grp-1">Monetary Policy &amp; Financial Markets</h3>
-          <div class="tracker-grid">
-            <a class="tracker-card" href="https://michaeltkiley.github.io/monetary_policy_surprises/">
-              <div class="tracker-title">Monetary Policy Expectations</div>
-              <div class="tracker-desc">Market-implied policy rate expectations and the pass-through of FOMC announcement surprises in Treasury yields to equity prices and corporate borrowing costs.</div>
-            </a>
-            <a class="tracker-card" href="https://michaeltkiley.github.io/fcig/">
-              <div class="tracker-title">Financial Conditions</div>
-              <div class="tracker-desc">Daily replications of the Federal Reserve Board&rsquo;s FCI-G, which measures financial conditions by their effect on GDP growth, and of a Goldman-style FCI, with the drivers of each.</div>
-            </a>
-            <a class="tracker-card" href="https://michaeltkiley.github.io/termprem/">
-              <div class="tracker-title">Yield Curve Tracker</div>
-              <div class="tracker-desc">Treasury yields, term premiums, and estimates of longer-run interest rate expectations.</div>
-            </a>
-          </div>
-        </section>
-        <section class="tracker-group" aria-labelledby="grp-2">
-          <h3 class="group-label" id="grp-2">Inflation &amp; Economic Activity</h3>
-          <div class="tracker-grid">
-            <a class="tracker-card" href="https://michaeltkiley.github.io/inflation_forecast/">
-              <div class="tracker-title">Inflation Tracker</div>
-              <div class="tracker-desc">Daily nowcasts of PCE and CPI inflation, and alternative models of inflation persistence and the role of expectations in forecasting core CPI inflation.</div>
-            </a>
-            <a class="tracker-card" href="https://michaeltkiley.github.io/gdpnow-replication/">
-              <div class="tracker-title">Real GDP Tracker</div>
-              <div class="tracker-desc">Daily nowcasts of U.S. real GDP growth, combining an independent implementation of the Atlanta Fed&rsquo;s GDPNow methodology with alternative MIDAS and data-only approaches.</div>
-            </a>
-          </div>
-        </section>
-        <section class="tracker-group" aria-labelledby="grp-3">
-          <h3 class="group-label" id="grp-3">Longer-Run Conditions &amp; Risks</h3>
-          <div class="tracker-grid">
-            <a class="tracker-card" href="https://michaeltkiley.github.io/equilibrium_rate/">
-              <div class="tracker-title">Equilibrium Real Interest Rate (r*)</div>
-              <div class="tracker-desc">Estimates of the equilibrium real interest rate from statistical models, professional surveys, FOMC projections, and TIPS yields.</div>
-            </a>
-            <a class="tracker-card" href="https://michaeltkiley.github.io/resource_utilization/">
-              <div class="tracker-title">Resource Utilization and Risk</div>
-              <div class="tracker-desc">Alternative estimates of economic slack and models of recession and unemployment risk.</div>
-            </a>
-          </div>
-        </section>
-      </div>
+        <h3>Markets <span>change since the meeting</span></h3>
+        <table>
+          <tr><th></th><th>Now</th><th id="since-head">Since the meeting</th></tr>
+          <tr><td>Expected policy rate<small id="exp-label">Market-implied</small></td><td id="exp-now">&mdash;</td><td id="exp-chg">&mdash;</td></tr>
+          <tr><td>10-year Treasury yield</td><td id="y10-now">&mdash;</td><td id="y10-chg">&mdash;</td></tr>
+          <tr><td>10-year term premium<small>Model estimate</small></td><td id="tp-now">&mdash;</td><td id="tp-chg">&mdash;</td></tr>
+          <tr><td>Financial conditions (FCI-G)<small>Below zero supports growth</small></td><td id="fci-now">&mdash;</td><td id="fci-chg">&mdash;</td></tr>
+        </table>
+        <p class="meta" id="markets-asof"></p>
 
-      <div class="section">
-        <h2 class="section-label">Other websites</h2>
-        <ul class="pill-list">
-          <li><a href="https://www.federalreserve.gov/econres/michael-t-kiley.htm">Federal Reserve</a></li>
-          <li><a href="https://scholar.google.com/citations?user=gpRruBgAAAAJ&hl=en">Google Scholar</a></li>
-          <li><a href="https://ideas.repec.org/e/pki4.html">IDEAS / RePec</a></li>
-          <li><a href="http://orcid.org/0000-0003-0427-0131">ORCID</a></li>
-          <li><a href="https://www.scopus.com/authid/detail.uri?authorId=7004930826">Scopus</a></li>
-          <li><a href="https://www.linkedin.com/in/michael-kiley-677482115">LinkedIn</a></li>
-          <li><a href="https://github.com/michaeltkiley">GitHub</a></li>
-        </ul>
+        <h3>This year <span id="this-note">data against the FOMC&rsquo;s projections</span></h3>
+        <table>
+          <tr><th></th><th>Latest data</th><th id="this-head">Estimate</th><th>FOMC median</th></tr>
+          <tr><td>Policy rate<small>Year-end midpoint</small></td><td id="ffr-latest">&mdash;</td><td id="ffr-est">&mdash;</td><td id="ffr-sep">&mdash;</td></tr>
+          <tr><td>Core PCE inflation<small>Q4/Q4</small></td><td id="core-latest">&mdash;</td><td id="core-est">&mdash;</td><td id="core-sep">&mdash;</td></tr>
+          <tr><td>Real GDP growth<small>Q4/Q4</small></td><td id="gdp-latest">&mdash;</td><td id="gdp-est">&mdash;</td><td id="gdp-sep">&mdash;</td></tr>
+          <tr><td>Unemployment rate<small>Q4 average</small></td><td id="u-latest">&mdash;</td><td id="u-est">&mdash;</td><td id="u-sep">&mdash;</td></tr>
+        </table>
+
+        <h3>Next year <span>markets and models against the FOMC</span></h3>
+        <table>
+          <tr><th id="next-year"></th><th>Market or model</th><th>FOMC median</th></tr>
+          <tr><td>Policy rate<small>Year-end</small></td><td id="ffr2-model">&mdash;</td><td id="ffr2-sep">&mdash;</td></tr>
+          <tr><td>Unemployment rate<small>Q4 average</small></td><td id="u2-model">&mdash;</td><td id="u2-sep">&mdash;</td></tr>
+        </table>
+        <p class="risk"><b>Chance of a sharp rise in unemployment over the next year: <span id="risk-now" style="display:inline;font-size:inherit;color:inherit">&mdash;</span></b><span id="risk-note"></span></p>
+        <p class="meta" id="unavailable"></p>
+      </section>
+
+      <section class="explore" aria-labelledby="explore-title">
+        <h2 id="explore-title">Explore</h2>
+        <div class="topics">
+          <div class="topic"><h3>Policy &amp; markets</h3>
+            <a href="https://michaeltkiley.github.io/monetary_policy_surprises/">Monetary policy expectations</a>
+            <a href="https://michaeltkiley.github.io/fcig/">Financial conditions</a>
+            <a href="https://michaeltkiley.github.io/termprem/">Yield curve</a></div>
+          <div class="topic"><h3>The economy</h3>
+            <a href="https://michaeltkiley.github.io/inflation_forecast/">Inflation</a>
+            <a href="https://michaeltkiley.github.io/gdpnow-replication/">Real GDP</a>
+            <a href="https://michaeltkiley.github.io/resource_utilization/">Unemployment risk and slack</a></div>
+          <div class="topic"><h3>Longer run</h3>
+            <a href="https://michaeltkiley.github.io/equilibrium_rate/">Equilibrium real rate (r*)</a></div>
+        </div>
+      </section>
+
+      <div class="about">
+        <p>I am an economist at the Federal Reserve Board. My research focuses on monetary policy, macroeconomic dynamics, financial markets, and economic forecasting. This website brings that research to current data and conditions. The analysis draws on models developed in my research and on independent implementations of other established approaches.</p>
+        <p><a href="cv.html">CV and publications</a> &middot; <a href="https://www.federalreserve.gov/econres/michael-t-kiley.htm">Federal Reserve</a> &middot; <a href="https://scholar.google.com/citations?user=gpRruBgAAAAJ&hl=en">Google Scholar</a> &middot; <a href="https://ideas.repec.org/e/pki4.html">IDEAS / RePec</a> &middot; <a href="http://orcid.org/0000-0003-0427-0131">ORCID</a> &middot; <a href="https://www.scopus.com/authid/detail.uri?authorId=7004930826">Scopus</a> &middot; <a href="https://www.linkedin.com/in/michael-kiley-677482115">LinkedIn</a> &middot; <a href="https://github.com/michaeltkiley">GitHub</a></p>
       </div>
 
     </div>
   </main>
 
+  <script src="snapshot.js"></script>
   <script>
   /* shared site nav: "Analysis" dropdown (mouse, keyboard, touch) */
   (function () {
