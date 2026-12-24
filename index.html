@@ -280,7 +280,7 @@
     .snapshot h2, .explore h2 { font: 500 1.35rem 'Newsreader', serif; }
     .meta { font-size: 0.75rem; color: var(--ink-muted); min-height: 1.2em; }
     .snapshot h3 { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-text); margin: 1.1rem 0 0.2rem; }
-    .snapshot h3 span { font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 0.75rem; color: var(--ink-muted); margin-left: 0.4rem; }
+    .snapshot h3 span:not(.yr) { font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 0.75rem; color: var(--ink-muted); margin-left: 0.4rem; }
     .snapshot table { width: 100%; border-collapse: collapse; table-layout: fixed; }
     .snapshot th { font-size: 0.62rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); text-align: right; vertical-align: bottom; padding: 0.25rem 0 0.35rem 0.5rem; }
     .snapshot td { border-top: 1px solid var(--rule); padding: 0.5rem 0 0.5rem 0.5rem; text-align: right; vertical-align: top; font: 500 0.85rem 'IBM Plex Mono', monospace; }
@@ -289,6 +289,7 @@
     .snapshot small { display: block; font: 400 0.68rem 'IBM Plex Sans', sans-serif; color: var(--ink-muted); }
     .risk { border-top: 1px solid var(--rule); padding: 0.6rem 0; font-size: 0.85rem; }
     .risk b { font-weight: 600; }
+    #last-year { border-top: 1px solid var(--rule); padding-top: 0.6rem; }
     .risk span { display: block; font-size: 0.72rem; color: var(--ink-muted); }
     .explore { margin-top: 1.7rem; }
     .topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 0.6rem; }
@@ -305,7 +306,7 @@
       .snapshot th:first-child, .snapshot td:first-child { width: 31%; }
       .snapshot td, .snapshot td:first-child { font-size: 0.74rem; }
       .snapshot th { font-size: 0.56rem; letter-spacing: 0.02em; }
-      .snapshot h3 span { display: block; margin-left: 0; }
+      .snapshot h3 span:not(.yr) { display: block; margin-left: 0; }
     }
   </style>
 </head>
@@ -379,21 +380,23 @@
         </table>
         <p class="meta" id="markets-asof"></p>
 
-        <h3>This year <span id="this-note">data against the FOMC&rsquo;s projections</span></h3>
+        <h3><span class="yr" id="this-year">This year</span> <span id="this-note">data, markets and models against the FOMC&rsquo;s projections</span></h3>
         <table>
-          <tr><th></th><th>Latest data</th><th id="this-head">Estimate</th><th>FOMC median</th></tr>
+          <tr><th></th><th>Latest data</th><th>Market or model</th><th>FOMC median</th></tr>
           <tr><td>Policy rate<small>Year-end midpoint</small></td><td id="ffr-latest">&mdash;</td><td id="ffr-est">&mdash;</td><td id="ffr-sep">&mdash;</td></tr>
           <tr><td>Core PCE inflation<small>Q4/Q4</small></td><td id="core-latest">&mdash;</td><td id="core-est">&mdash;</td><td id="core-sep">&mdash;</td></tr>
           <tr><td>Real GDP growth<small>Q4/Q4</small></td><td id="gdp-latest">&mdash;</td><td id="gdp-est">&mdash;</td><td id="gdp-sep">&mdash;</td></tr>
           <tr><td>Unemployment rate<small>Q4 average</small></td><td id="u-latest">&mdash;</td><td id="u-est">&mdash;</td><td id="u-sep">&mdash;</td></tr>
         </table>
 
-        <h3>Next year <span>markets and models against the FOMC</span></h3>
+        <h3><span class="yr" id="next-year">Next year</span> <span>markets and models against the FOMC</span></h3>
         <table>
-          <tr><th id="next-year"></th><th>Market or model</th><th>FOMC median</th></tr>
-          <tr><td>Policy rate<small>Year-end</small></td><td id="ffr2-model">&mdash;</td><td id="ffr2-sep">&mdash;</td></tr>
-          <tr><td>Unemployment rate<small>Q4 average</small></td><td id="u2-model">&mdash;</td><td id="u2-sep">&mdash;</td></tr>
+          <tr><th></th><th></th><th>Market or model</th><th>FOMC median</th></tr>
+          <tr><td>Policy rate<small>Year-end midpoint</small></td><td></td><td id="ffr2-model">&mdash;</td><td id="ffr2-sep">&mdash;</td></tr>
+          <tr><td>Core PCE inflation<small>Q4/Q4</small></td><td></td><td id="core2-model">&mdash;</td><td id="core2-sep">&mdash;</td></tr>
+          <tr><td>Unemployment rate<small>Q4 average</small></td><td></td><td id="u2-model">&mdash;</td><td id="u2-sep">&mdash;</td></tr>
         </table>
+        <p class="meta" id="last-year" hidden></p>
         <p class="risk"><b>Chance of a sharp rise in unemployment over the next year: <span id="risk-now" style="display:inline;font-size:inherit;color:inherit">&mdash;</span></b><span id="risk-note"></span></p>
         <p class="meta" id="unavailable"></p>
       </section>

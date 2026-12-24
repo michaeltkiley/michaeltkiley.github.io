@@ -1,5 +1,5 @@
 {
-  "_note": "Edit after each FOMC meeting. this_year/next_year pick the projection columns; sep holds the medians from the latest Summary of Economic Projections (federalreserve.gov/monetarypolicy/fomccalendars.htm). previous_range is the federal funds target range before the meeting's decision.",
+  "_note": "Edit after each FOMC meeting. The page picks the columns by calendar year (this year and next); projections holds the medians, by year, from the latest Summary of Economic Projections (federalreserve.gov/monetarypolicy/fomccalendars.htm). previous_range is the federal funds target range before the meeting's decision.",
   "meetings": [
     {"date": "2026-12-09", "label": "December 8–9", "previous_range": [3.75, 4.00]},
     {"date": "2027-01-27", "label": "January 26–27"},
@@ -13,11 +13,9 @@
   "projections": {
     "released": "2026-12-09",
     "release_month": "December",
-    "this_year": 2026,
-    "next_year": 2027,
-    "policy_rate": {"2026": 4.1, "2027": 4.6},
-    "core_pce": {"2026": 3.3, "2027": 2.7},
-    "gdp": {"2026": 2.9, "2027": 2.5},
-    "unemployment": {"2026": 4.1, "2027": 4.2}
+    "policy_rate": {"2026": 4.1, "2027": 4.6, "2028": 4.1},
+    "core_pce": {"2026": 3.3, "2027": 2.7, "2028": 2.3},
+    "gdp": {"2026": 2.9, "2027": 2.5, "2028": 2.2},
+    "unemployment": {"2026": 4.1, "2027": 4.2, "2028": 4.2}
   }
 }
