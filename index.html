@@ -367,13 +367,13 @@
 
       <div class="about">
         <p>I am an economist at the Federal Reserve Board. My research focuses on monetary policy, macroeconomic dynamics, financial markets, and economic forecasting. This website brings that research to current data and conditions.</p>
-        <p class="disclaimer"><strong>This is my own research site.</strong> Some trackers use models from my research; others reproduce approaches developed by others. The analysis and views are mine alone and do not reflect the views of the Federal Reserve Board or any other institution with which I am affiliated. Calculations may contain errors.</p>
+        <p class="disclaimer">This personal site shares methods from my research and related work, with code in public GitHub repositories. Readings are mechanical model outputs from public data, not my forecasts or policy views, and may contain errors. They do not represent the views of the Federal Reserve Board, the FOMC, or Board staff.</p>
       </div>
 
       <section class="snapshot" aria-labelledby="snap-title">
         <h2 id="snap-title">Since the last FOMC meeting</h2>
         <p class="meta" id="meetings"></p>
-        <p class="meta">Model and market readings, shown beside FOMC projections for reference. They are not my forecast.</p>
+        <p class="meta">Model and market readings. They are not my forecast.</p>
         <noscript><p class="meta">The snapshot needs JavaScript; the trackers below do not depend on it.</p></noscript>
 
         <h3>Markets <span>change since the meeting</span></h3>
@@ -386,23 +386,22 @@
         </table>
         <p class="meta" id="markets-asof"></p>
 
-        <h3><span class="yr" id="this-year">This year</span> <span id="this-note">data, markets and models against the FOMC&rsquo;s projections</span></h3>
+        <h3><span class="yr" id="this-year">This year</span> <span>data, markets and models</span></h3>
         <table>
-          <tr><th></th><th>Latest data</th><th>Market or model</th><th>FOMC median</th></tr>
-          <tr><td>Policy rate<small>End of year</small></td><td id="ffr-latest">&mdash;</td><td id="ffr-est">&mdash;</td><td id="ffr-sep">&mdash;</td></tr>
-          <tr><td>Core PCE inflation<small>Q4/Q4</small></td><td id="core-latest">&mdash;</td><td id="core-est">&mdash;</td><td id="core-sep">&mdash;</td></tr>
-          <tr><td>Real GDP growth<small>Q4/Q4</small></td><td id="gdp-latest">&mdash;</td><td id="gdp-est">&mdash;</td><td id="gdp-sep">&mdash;</td></tr>
-          <tr><td>Unemployment rate<small>Q4 average</small></td><td id="u-latest">&mdash;</td><td id="u-est">&mdash;</td><td id="u-sep">&mdash;</td></tr>
+          <tr><th></th><th>Latest data</th><th>Market or model</th></tr>
+          <tr><td>Policy rate<small>End of year</small></td><td id="ffr-latest">&mdash;</td><td id="ffr-est">&mdash;</td></tr>
+          <tr><td>Core PCE inflation<small>Q4/Q4</small></td><td id="core-latest">&mdash;</td><td id="core-est">&mdash;</td></tr>
+          <tr><td>Real GDP growth<small>Q4/Q4</small></td><td id="gdp-latest">&mdash;</td><td id="gdp-est">&mdash;</td></tr>
+          <tr><td>Unemployment rate<small>Q4 average</small></td><td id="u-latest">&mdash;</td><td id="u-est">&mdash;</td></tr>
         </table>
 
-        <h3><span class="yr" id="next-year">Next year</span> <span>markets and models against the FOMC</span></h3>
+        <h3><span class="yr" id="next-year">Next year</span> <span>markets and models</span></h3>
         <table>
-          <tr><th></th><th></th><th>Market or model</th><th>FOMC median</th></tr>
-          <tr><td>Policy rate<small>End of year</small></td><td></td><td id="ffr2-model">&mdash;</td><td id="ffr2-sep">&mdash;</td></tr>
-          <tr><td>Core PCE inflation<small>Q4/Q4</small></td><td></td><td id="core2-model">&mdash;</td><td id="core2-sep">&mdash;</td></tr>
-          <tr><td>Unemployment rate<small>Q4 average</small></td><td></td><td id="u2-model">&mdash;</td><td id="u2-sep">&mdash;</td></tr>
+          <tr><th></th><th></th><th>Market or model</th></tr>
+          <tr><td>Policy rate<small>End of year</small></td><td></td><td id="ffr2-model">&mdash;</td></tr>
+          <tr><td>Core PCE inflation<small>Q4/Q4</small></td><td></td><td id="core2-model">&mdash;</td></tr>
+          <tr><td>Unemployment rate<small>Q4 average</small></td><td></td><td id="u2-model">&mdash;</td></tr>
         </table>
-        <p class="meta" id="last-year" hidden></p>
         <p class="risk"><b>Chance of a sharp rise in unemployment over the next year: <span id="risk-now" style="display:inline;font-size:inherit;color:inherit">&mdash;</span></b><span id="risk-note"></span></p>
         <p class="meta" id="unavailable"></p>
       </section>
