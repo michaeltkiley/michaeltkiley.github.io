@@ -296,7 +296,8 @@
     .topic h3 { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 0.3rem; }
     .topic a { display: block; font-size: 0.82rem; padding: 0.15rem 0; color: var(--accent-text); text-decoration: none; }
     .topic a:hover { text-decoration: underline; }
-    .about { margin-bottom: 1.6rem; font-size: 0.9rem; color: var(--ink-secondary); }
+    .about.links { margin: 1.7rem 0 0; border-top: 1px solid var(--rule); padding-top: 1rem; }
+    .about { margin-bottom: 1.2rem; font-size: 0.9rem; color: var(--ink-secondary); }
     .about .disclaimer { border-left: 3px solid var(--accent-text); padding-left: 0.75rem; color: var(--ink); }
     .about p { margin-bottom: 0.7rem; }
     .about a { color: var(--accent-text); }
@@ -365,14 +366,14 @@
     <div class="container">
 
       <div class="about">
-        <p>I am an economist at the Federal Reserve Board. My research focuses on monetary policy, macroeconomic dynamics, financial markets, and economic forecasting. This website brings that research to current data and conditions. The analysis draws on models developed in my research and on independent implementations of other established approaches.</p>
-        <p class="disclaimer"><strong>These are results from my own research.</strong> The analysis and views presented are mine alone and do not reflect the views of the Federal Reserve Board or any other institution with which I am affiliated. Calculations may contain errors.</p>
-        <p><a href="cv.html">CV and publications</a> &middot; <a href="https://www.federalreserve.gov/econres/michael-t-kiley.htm">Federal Reserve</a> &middot; <a href="https://scholar.google.com/citations?user=gpRruBgAAAAJ&hl=en">Google Scholar</a> &middot; <a href="https://ideas.repec.org/e/pki4.html">IDEAS / RePec</a> &middot; <a href="http://orcid.org/0000-0003-0427-0131">ORCID</a> &middot; <a href="https://www.scopus.com/authid/detail.uri?authorId=7004930826">Scopus</a> &middot; <a href="https://www.linkedin.com/in/michael-kiley-677482115">LinkedIn</a> &middot; <a href="https://github.com/michaeltkiley">GitHub</a></p>
+        <p>I am an economist at the Federal Reserve Board. My research focuses on monetary policy, macroeconomic dynamics, financial markets, and economic forecasting. This website brings that research to current data and conditions.</p>
+        <p class="disclaimer"><strong>This is my own research site.</strong> Some trackers use models from my research; others reproduce approaches developed by others. The analysis and views are mine alone and do not reflect the views of the Federal Reserve Board or any other institution with which I am affiliated. Calculations may contain errors.</p>
       </div>
 
       <section class="snapshot" aria-labelledby="snap-title">
         <h2 id="snap-title">Since the last FOMC meeting</h2>
         <p class="meta" id="meetings"></p>
+        <p class="meta">Model and market readings, shown beside FOMC projections for reference. They are not my forecast.</p>
         <noscript><p class="meta">The snapshot needs JavaScript; the trackers below do not depend on it.</p></noscript>
 
         <h3>Markets <span>change since the meeting</span></h3>
@@ -381,14 +382,14 @@
           <tr><td>Expected policy rate<small id="exp-label">Market-implied</small></td><td id="exp-now">&mdash;</td><td id="exp-chg">&mdash;</td></tr>
           <tr><td>10-year Treasury yield</td><td id="y10-now">&mdash;</td><td id="y10-chg">&mdash;</td></tr>
           <tr><td>10-year term premium<small>Model estimate</small></td><td id="tp-now">&mdash;</td><td id="tp-chg">&mdash;</td></tr>
-          <tr><td>Financial conditions (FCI-G)<small>Below zero supports growth</small></td><td id="fci-now">&mdash;</td><td id="fci-chg">&mdash;</td></tr>
+          <tr><td>Financial conditions (FCI-G)<small>3-year lookback; below zero supports growth</small></td><td id="fci-now">&mdash;</td><td id="fci-chg">&mdash;</td></tr>
         </table>
         <p class="meta" id="markets-asof"></p>
 
         <h3><span class="yr" id="this-year">This year</span> <span id="this-note">data, markets and models against the FOMC&rsquo;s projections</span></h3>
         <table>
           <tr><th></th><th>Latest data</th><th>Market or model</th><th>FOMC median</th></tr>
-          <tr><td>Policy rate<small>Year-end midpoint</small></td><td id="ffr-latest">&mdash;</td><td id="ffr-est">&mdash;</td><td id="ffr-sep">&mdash;</td></tr>
+          <tr><td>Policy rate<small>End of year</small></td><td id="ffr-latest">&mdash;</td><td id="ffr-est">&mdash;</td><td id="ffr-sep">&mdash;</td></tr>
           <tr><td>Core PCE inflation<small>Q4/Q4</small></td><td id="core-latest">&mdash;</td><td id="core-est">&mdash;</td><td id="core-sep">&mdash;</td></tr>
           <tr><td>Real GDP growth<small>Q4/Q4</small></td><td id="gdp-latest">&mdash;</td><td id="gdp-est">&mdash;</td><td id="gdp-sep">&mdash;</td></tr>
           <tr><td>Unemployment rate<small>Q4 average</small></td><td id="u-latest">&mdash;</td><td id="u-est">&mdash;</td><td id="u-sep">&mdash;</td></tr>
@@ -397,7 +398,7 @@
         <h3><span class="yr" id="next-year">Next year</span> <span>markets and models against the FOMC</span></h3>
         <table>
           <tr><th></th><th></th><th>Market or model</th><th>FOMC median</th></tr>
-          <tr><td>Policy rate<small>Year-end midpoint</small></td><td></td><td id="ffr2-model">&mdash;</td><td id="ffr2-sep">&mdash;</td></tr>
+          <tr><td>Policy rate<small>End of year</small></td><td></td><td id="ffr2-model">&mdash;</td><td id="ffr2-sep">&mdash;</td></tr>
           <tr><td>Core PCE inflation<small>Q4/Q4</small></td><td></td><td id="core2-model">&mdash;</td><td id="core2-sep">&mdash;</td></tr>
           <tr><td>Unemployment rate<small>Q4 average</small></td><td></td><td id="u2-model">&mdash;</td><td id="u2-sep">&mdash;</td></tr>
         </table>
@@ -422,6 +423,10 @@
         </div>
       </section>
 
+
+      <div class="about links">
+        <p><a href="cv.html">CV and publications</a> &middot; <a href="https://www.federalreserve.gov/econres/michael-t-kiley.htm">Federal Reserve</a> &middot; <a href="https://scholar.google.com/citations?user=gpRruBgAAAAJ&hl=en">Google Scholar</a> &middot; <a href="https://ideas.repec.org/e/pki4.html">IDEAS / RePec</a> &middot; <a href="http://orcid.org/0000-0003-0427-0131">ORCID</a> &middot; <a href="https://www.scopus.com/authid/detail.uri?authorId=7004930826">Scopus</a> &middot; <a href="https://www.linkedin.com/in/michael-kiley-677482115">LinkedIn</a> &middot; <a href="https://github.com/michaeltkiley">GitHub</a></p>
+      </div>
 
     </div>
   </main>

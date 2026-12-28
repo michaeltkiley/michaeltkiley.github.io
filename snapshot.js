@@ -46,11 +46,11 @@
       const tab = JSON.parse(node.textContent).tab_expectations;
       const ahead = (year, date) => (year - Number(date.slice(0, 4))) * 12 + 12 - Number(date.slice(5, 7));
       const sources = [
-        { dates: tab.history.dates, at: (year, date) => {
+        { basis: "Futures: December average of effective rate", dates: tab.history.dates, at: (year, date) => {
           const [start, rates] = tab.history.ff_paths[date];
           return rates[ahead(year, start)];
         } },
-        tab.ois && { dates: Object.keys(tab.ois.curves).sort(), at: (year, date) => {
+        tab.ois && { basis: "Swaps: December, effective rate", dates: Object.keys(tab.ois.curves).sort(), at: (year, date) => {
           const v = tab.ois.curves[date][ahead(year, date)];
           return has(v) ? v * tab.ois.unit : undefined;
         } }
@@ -61,7 +61,7 @@
           const now = source.at(year, latest);
           if (!has(now)) continue;
           const base = source.dates.filter(d => d <= meeting).pop();
-          return { now, then: base ? source.at(year, base) : null, date: latest };
+          return { now, then: base ? source.at(year, base) : null, date: latest, basis: source.basis };
         }
         return {};
       });
@@ -95,7 +95,11 @@
     const forQuarter = (id, target) => all[id + " " + target] ? all[id + " " + target].value : null;
     const q4 = year => year + "Q4";
     const models = year => curves && curves.years[year];
-    const range = v => v.low.toFixed(1) + "–" + v.high.toFixed(1) + " across six";
+    // the past error quoted is for forecasts of the following year, so it goes only on those
+    const test = curves && curves.backtest.find(b => b.horizon === "next year" && b.model === "average");
+    const pastError = test ? "; past error about " + test.rmse.toFixed(1) + " point" : "";
+    const method = v => "Average of 6 Phillips curves, " + v.low.toFixed(1) + "–" + v.high.toFixed(1);
+    const quantile = "Median, quantile model excluding credit";
 
     // markets
     set("exp-now", pct(nextRate.now, 2));
@@ -120,7 +124,7 @@
       const moved = has(prev) ? (hi > prev ? "Raised " : hi < prev ? "Lowered " : "Unchanged ") + day(last.date) : "";
       set("ffr-latest", lo.toFixed(2) + "–" + pct(hi, 2), moved);
     }
-    set("ffr-est", pct(thisRate.now, 2), has(thisRate.now) ? "Market" : "");
+    set("ffr-est", pct(thisRate.now, 2), has(thisRate.now) ? thisRate.basis : "");
     set("ffr-sep", pct(median(sep.policy_rate, y)));
 
     const core = m.core_pce_12m;
@@ -129,35 +133,35 @@
     // the monthly nowcast covers the year once it reaches December; until then, the Phillips curves
     const coreNowcast = forQuarter("core_pce_q4q4_nowcast", q4(y));
     if (has(coreNowcast)) set("core-est", pct(coreNowcast), "Nowcast");
-    else if (models(y)) set("core-est", pct(models(y).average), "Model average");
+    else if (models(y)) set("core-est", pct(models(y).average), method(models(y)));
     set("core-sep", pct(median(sep.core_pce, y)));
 
     const gdp = m.gdp_published;
-    if (gdp) set("gdp-latest", pct(gdp.value), "Q" + gdp.target_period.slice(-1) + ", annual rate");
-    const growth = forQuarter("gdp_q4q4_nowcast", q4(y));
     const quarterly = m.gdp_nowcast;
+    if (gdp) set("gdp-latest", pct(gdp.value), "Q" + gdp.target_period.slice(-1) + ", annual rate" +
+      (quarterly && quarterly.target_period > gdp.target_period ?
+        " · Q" + quarterly.target_period.slice(-1) + " nowcast " + fixed(quarterly.value, 1) : ""));
+    const growth = forQuarter("gdp_q4q4_nowcast", q4(y));
     if (has(growth)) set("gdp-est", pct(growth), has(then.gdp_q4q4_nowcast) && last.date.startsWith(String(y)) ?
       fixed(then.gdp_q4q4_nowcast, 1) + " at meeting" : "Nowcast");
-    else if (quarterly && quarterly.target_period.startsWith(String(y)))
-      set("gdp-est", "—", "Q" + quarterly.target_period.slice(-1) + " nowcast " + fixed(quarterly.value, 1) + ", annual rate");
     set("gdp-sep", pct(median(sep.gdp, y)));
 
     const u = m.unemployment_rate;
     if (u) set("u-latest", pct(u.value), month(u.target_period) +
       (u.previous ? " · " + month(u.previous.period) + " " + fixed(u.previous.value, 1) : ""));
     const uq = m.unemployment_rate_quarter;
-    if (uq && uq.target_period === q4(y)) set("u-est", pct(uq.value, 2), uq.months_in_quarter < 3 ? uq.months_in_quarter + " of 3 months" : "Actual");
-    else if (m["unrate_p50_q4_" + y]) set("u-est", pct(value("unrate_p50_q4_" + y)), "Model median");
+    if (uq && uq.target_period === q4(y)) set("u-est", pct(uq.value, 2), uq.months_in_quarter < 3 ? "Actual, " + uq.months_in_quarter + " of 3 months" : "Actual");
+    else if (m["unrate_p50_q4_" + y]) set("u-est", pct(value("unrate_p50_q4_" + y)), quantile);
     set("u-sep", pct(median(sep.unemployment, y)));
 
     // next year
-    set("ffr2-model", pct(nextRate.now, 2), has(nextRate.now) ? "Market" : "");
+    set("ffr2-model", pct(nextRate.now, 2), has(nextRate.now) ? nextRate.basis : "");
     set("ffr2-sep", pct(median(sep.policy_rate, ny)));
-    if (models(ny)) set("core2-model", pct(models(ny).average), range(models(ny)));
+    if (models(ny)) set("core2-model", pct(models(ny).average), method(models(ny)) + pastError);
     set("core2-sep", pct(median(sep.core_pce, ny)));
     const ahead = m.unrate_p50_1yr_nocredit;
     const u2 = m["unrate_p50_q4_" + ny] || (ahead && ahead.target_period === q4(ny) ? ahead : null);
-    if (u2) set("u2-model", pct(u2.value), "Model median");
+    if (u2) set("u2-model", pct(u2.value), quantile);
     set("u2-sep", pct(median(sep.unemployment, ny)));
 
     // the year just ended, until the March projections replace the ones made during it
