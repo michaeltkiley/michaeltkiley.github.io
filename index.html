@@ -236,12 +236,10 @@
       transition: border-color 0.15s, background 0.15s;
     }
 
-    /* an odd card at the end spans both columns so the grid stays balanced */
-    .tracker-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .tracker-card.wide { grid-column: 1 / -1; }
 
     .tracker-card:hover {
       border-color: var(--accent-text);
-      background: var(--accent-lt);
     }
 
     .tracker-title {
@@ -273,6 +271,27 @@
       .name { font-size: 1.7rem; }
       .headshot { width: 100px; height: 100px; }
     }
+
+    /* charts on the cards */
+    :root { --s-blue: #257de0; --s-orange: #f47230; --s-aqua: #00b894; --ink-muted-line: var(--ink-muted); }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --s-blue: #338ced; --s-orange: #e76624; --s-aqua: #00a888; } }
+    :root[data-theme="dark"] { --s-blue: #338ced; --s-orange: #e76624; --s-aqua: #00a888; }
+    .tracker-card { min-width: 0; }
+    .viz { margin-top: 0.7rem; min-height: 14rem; font-variant-numeric: tabular-nums; }
+    .viz svg { display: block; overflow: visible; }
+    .viz-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; }
+    .viz-head b { font-size: 1.7rem; font-weight: 600; line-height: 1.2; }
+    .viz-head span, .viz-sub { font-size: 0.76rem; color: var(--ink-muted); }
+    .viz-sub { margin: 0.35rem 0 0.4rem; }
+    .viz-legend { display: flex; flex-wrap: wrap; gap: 0 0.9rem; margin: 0.35rem 0 0.2rem; font-size: 0.72rem; color: var(--ink-secondary); }
+    .viz-legend i, .viz-tip i { display: inline-block; width: 11px; height: 3px; margin-right: 5px; vertical-align: middle; }
+    .viz-label { font-size: 12px; fill: var(--ink-secondary); }
+    .viz-label.strong { font-weight: 600; fill: var(--ink); }
+    .viz-tick { font-size: 10.5px; fill: var(--ink-muted); }
+    .viz-tick.halo { paint-order: stroke; stroke: var(--surface-card); stroke-width: 3px; }
+    .viz-plot { touch-action: pan-y; }
+    @media (max-width: 560px) { .viz { min-height: 0; } }
+    .viz-tip { position: fixed; z-index: 20; pointer-events: none; background: var(--surface-card); border: 1px solid var(--rule); border-radius: 5px; padding: 0.3rem 0.55rem; font-size: 0.72rem; color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,.15); }
   </style>
 </head>
 <body>
@@ -340,17 +359,20 @@
         <section class="tracker-group" aria-labelledby="grp-1">
           <h3 class="group-label" id="grp-1">Monetary Policy &amp; Financial Markets</h3>
           <div class="tracker-grid">
-            <a class="tracker-card" href="https://michaeltkiley.github.io/monetary_policy_surprises/">
-              <div class="tracker-title">Monetary Policy Expectations</div>
-              <div class="tracker-desc">Market-implied policy rate expectations and the pass-through of FOMC announcement surprises in Treasury yields to equity prices and corporate borrowing costs.</div>
+            <a class="tracker-card" href="https://michaeltkiley.github.io/termprem/">
+              <div class="tracker-title">Yield Curve Tracker</div>
+              <div class="tracker-desc">Treasury yields split into expected short rates and a term premium.</div>
+              <div class="viz" data-card="yield"></div>
             </a>
             <a class="tracker-card" href="https://michaeltkiley.github.io/fcig/">
               <div class="tracker-title">Financial Conditions</div>
-              <div class="tracker-desc">Daily replications of the Federal Reserve Board&rsquo;s FCI-G, which measures financial conditions by their effect on GDP growth, and of a Goldman-style FCI, with the drivers of each.</div>
+              <div class="tracker-desc">A replication of the Federal Reserve Board&rsquo;s FCI-G, by driver.</div>
+              <div class="viz" data-card="fci"></div>
             </a>
-            <a class="tracker-card" href="https://michaeltkiley.github.io/termprem/">
-              <div class="tracker-title">Yield Curve Tracker</div>
-              <div class="tracker-desc">Treasury yields, term premiums, and estimates of longer-run interest rate expectations.</div>
+            <a class="tracker-card wide" href="https://michaeltkiley.github.io/monetary_policy_surprises/">
+              <div class="tracker-title">Monetary Policy Expectations</div>
+              <div class="tracker-desc">The market-implied path of the policy rate, and policy surprises.</div>
+              <div class="viz" data-card="policy"></div>
             </a>
           </div>
         </section>
@@ -359,24 +381,33 @@
           <div class="tracker-grid">
             <a class="tracker-card" href="https://michaeltkiley.github.io/inflation_forecast/">
               <div class="tracker-title">Inflation Tracker</div>
-              <div class="tracker-desc">Daily nowcasts of PCE and CPI inflation, and alternative models of inflation persistence and the role of expectations in forecasting core CPI inflation.</div>
+              <div class="tracker-desc">Daily nowcasts and models of inflation persistence and expectations.</div>
+              <div class="viz" data-card="inflation"></div>
             </a>
             <a class="tracker-card" href="https://michaeltkiley.github.io/gdpnow-replication/">
               <div class="tracker-title">Real GDP Tracker</div>
-              <div class="tracker-desc">Daily nowcasts of U.S. real GDP growth, combining an independent implementation of the Atlanta Fed&rsquo;s GDPNow methodology with alternative MIDAS and data-only approaches.</div>
+              <div class="tracker-desc">Daily GDP nowcasts: a GDPNow implementation and alternatives.</div>
+              <div class="viz" data-card="gdp"></div>
             </a>
           </div>
         </section>
         <section class="tracker-group" aria-labelledby="grp-3">
           <h3 class="group-label" id="grp-3">Longer-Run Conditions &amp; Risks</h3>
           <div class="tracker-grid">
+            <a class="tracker-card wide" href="https://michaeltkiley.github.io/resource_utilization/">
+              <div class="tracker-title">Resource Utilization</div>
+              <div class="tracker-desc">Alternative estimates of the output gap. Shading marks recessions.</div>
+              <div class="viz" data-card="gaps"></div>
+            </a>
             <a class="tracker-card" href="https://michaeltkiley.github.io/equilibrium_rate/">
               <div class="tracker-title">Equilibrium Real Interest Rate (r*)</div>
-              <div class="tracker-desc">Estimates of the equilibrium real interest rate from statistical models, professional surveys, FOMC projections, and TIPS yields.</div>
+              <div class="tracker-desc">Model and market estimates. Shading marks recessions.</div>
+              <div class="viz" data-card="rstar"></div>
             </a>
             <a class="tracker-card" href="https://michaeltkiley.github.io/resource_utilization/">
-              <div class="tracker-title">Resource Utilization and Risk</div>
-              <div class="tracker-desc">Alternative estimates of economic slack and models of recession and unemployment risk.</div>
+              <div class="tracker-title">Unemployment Risk</div>
+              <div class="tracker-desc">From a quantile model. Shading marks recessions.</div>
+              <div class="viz" data-card="risk"></div>
             </a>
           </div>
         </section>
@@ -397,6 +428,8 @@
 
     </div>
   </main>
+
+  <script src="cards.js" defer></script>
 
   <script>
   /* shared site nav: "Analysis" dropdown (mouse, keyboard, touch) */
