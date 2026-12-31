@@ -166,13 +166,17 @@
     async inflation() {
       const [d, summary] = await Promise.all([json("/inflation_forecast/data/nowcast.json"), json("/inflation_forecast/data/summary.json")]);
       const month = d.pce_months[0], name = MON[+month.slice(5, 7) - 1];
-      const groups = d.components[month].groups;
-      const total = groups.reduce((s, g) => s + g.bp_headline, 0) / 100;
-      const core = summary.measures.find(m => m.id === "core_pce_12m");
-      const rows = [{ name: "Total PCE", value: total, total: true }].concat(groups.map(g => ({ name: g.group, value: g.bp_headline / 100 })));
+      /* core leaves out food and energy, so each remaining group's share of the core change is rescaled by core's spending share */
+      const groups = d.components[month].groups.filter(g => g.group !== "Food" && g.group !== "Energy");
+      const share = groups.reduce((s, g) => s + g.spend_share, 0) / 100;
+      const parts = groups.map(g => ({ name: g.group, value: g.bp_headline / 100 / share }));
+      const M = Object.fromEntries(summary.measures.map(m => [m.id + "|" + m.target_period, m]));
+      const published = summary.measures.find(m => m.id === "core_pce_12m");
+      const now12 = M["core_pce_12m_nowcast|" + month];
+      const rows = [{ name: "Core PCE", value: parts.reduce((s, p) => s + p.value, 0), total: true }].concat(parts);
       return el => {
-        el.innerHTML = head(num(core.value, 1) + "%", `core PCE, 12 months to ${MON[+core.target_period.slice(5, 7) - 1]}`) +
-          `<div class="viz-sub">${name} PCE inflation nowcast: contributions to the monthly change, points</div>` + bars(rows, el.clientWidth, 2, " point");
+        el.innerHTML = head(num(now12.value, 1) + "%", `core PCE, 12 months to ${name}, nowcast · published to ${MON[+published.target_period.slice(5, 7) - 1]}: ${num(published.value, 1)}%`) +
+          `<div class="viz-sub">The ${name} one-month change (not annualized), by source, percentage points</div>` + bars(rows, el.clientWidth, 2, " point");
       };
     },
 
